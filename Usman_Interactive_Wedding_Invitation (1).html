@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Usman | Wedding Invitation</title>
+<style>
+:root{--gold:#e8bd58;--gold2:#fff0b0;--bg:#050505}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#282016 0,#090806 42%,#000 100%);color:var(--gold2);font-family:Georgia,'Times New Roman',serif;display:flex;align-items:center;justify-content:center;padding:18px}
+.card{width:min(100%,520px);min-height:690px;position:relative;overflow:hidden;border:2px solid var(--gold);border-radius:20px;padding:30px 24px 24px;text-align:center;background:linear-gradient(145deg,rgba(30,22,10,.96),rgba(0,0,0,.98) 48%,rgba(28,19,7,.96));box-shadow:0 0 30px #b8862b55,inset 0 0 24px #d9a83c22}
+.card:before,.card:after{content:"✦ ❧ ✦";position:absolute;color:var(--gold);font-size:23px;opacity:.8}
+.card:before{top:12px;left:15px}.card:after{bottom:12px;right:15px}
+.inner{min-height:620px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:17px;animation:appear .65s ease}
+@keyframes appear{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+.arabic{font-size:clamp(27px,7vw,39px);line-height:1.8;color:#ffdb77;text-shadow:0 0 12px #b87921}
+.kicker{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:#d7ad52}
+h1{font-size:clamp(38px,10vw,62px);font-style:italic;font-weight:normal;color:#f5d477;text-shadow:0 2px 18px #b77c26;margin:4px 0}
+h2{font-size:clamp(29px,8vw,44px);font-style:italic;font-weight:normal;color:#f5d477;margin:5px 0}
+p{font-size:18px;line-height:1.55;margin:4px 0;color:#f4dfad}
+.rule{width:80%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:4px auto}
+.details{font-size:23px;color:#ffdf8a;line-height:1.5}
+.small{font-size:15px;color:#d8bd80}
+.names{font-size:27px;font-style:italic;color:#ffe39a}
+.actions{display:flex;justify-content:center;gap:14px;margin-top:20px}
+button{border:1px solid var(--gold);background:linear-gradient(135deg,#4a310d,#171006);color:#ffe7a3;padding:12px 25px;border-radius:30px;font: bold 15px Georgia;letter-spacing:1px;cursor:pointer;box-shadow:0 0 12px #c28b3155}
+button:disabled{opacity:.35;cursor:not-allowed}
+.progress{display:flex;gap:6px;justify-content:center;margin-top:18px}
+.dot{width:7px;height:7px;border-radius:50%;background:#6c5529}.dot.active{background:#ffdc79;box-shadow:0 0 9px #ffdc79}
+.footer{font-size:11px;color:#a98a4e;letter-spacing:2px;margin-top:14px}
+@media(max-width:420px){.card{padding:24px 17px;min-height:650px}.inner{min-height:580px}.details{font-size:21px}}
+</style>
+</head>
+<body>
+<main class="card">
+  <div id="content" class="inner"></div>
+  <div class="actions">
+    <button id="back" type="button">BACK</button>
+    <button id="next" type="button">NEXT</button>
+  </div>
+  <div id="progress" class="progress" aria-label="Invitation progress"></div>
+  <div class="footer">WITH LOVE &amp; PRAYERS · YOU ARE CORDIALLY INVITED</div>
+</main>
+<script>
+const pages = [
+`<div class="kicker">In the name of Allah</div><div class="arabic" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="rule"></div><p>With the blessings of Allah Almighty<br>and the joyful hearts of our families,</p><p>we cordially invite you to celebrate</p><h1>Wedding</h1><h2>Celebration</h2><div class="rule"></div><p class="small">Please turn the pages to discover the details</p>`,
+`<div class="kicker">Wedding Ceremony Of</div><h1>Usman</h1><div class="rule"></div><p>Your presence will make our happiness<br>more complete.</p><div class="arabic" lang="ar" dir="rtl">مَا شَاءَ اللّٰهُ</div><p class="small">With the blessings and prayers of our loved ones</p>`,
+`<div class="kicker">You are invited to</div><h2>𝗕𝗮𝗿𝗮𝗮𝘁</h2><div class="rule"></div><div class="details">16 January 2027</div><p>Saturday</p><div class="details">12:00 PM</div><p class="small">We look forward to celebrating this joyful occasion with you.</p>`,
+`<div class="kicker">You are invited to</div><h2>𝗪𝗮𝗹𝗶𝗺𝗮</h2><div class="rule"></div><div class="details">17 January 2027</div><p>Sunday</p><div class="details">2:00 PM</div><p class="small">Kindly grace the occasion with your presence and prayers.</p>`,
+`<div class="kicker">The venue</div><h2>Hussain<br>Marriage Hall</h2><div class="rule"></div><div class="details">We will be delighted<br>to welcome you</div><p class="small">Please join us at the venue for the celebration.</p>`,
+`<div class="kicker">With best compliments from</div><div class="rule"></div><p>Respected Father</p><div class="names">Maher Ahmed Khan</div><div class="rule"></div><p>Beloved Uncle</p><div class="names">Maher Ehsan</div><div class="rule"></div><p>Family Members</p><div class="names">Maher Sultan</div><div class="names">Maher Imran</div><div class="rule"></div><p>And all other respected<br>family members &amp; friends</p><h2>Welcome!</h2>`
+];
+let current=0;
+const content=document.getElementById('content'),back=document.getElementById('back'),next=document.getElementById('next'),progress=document.getElementById('progress');
+function render(){
+ content.innerHTML=pages[current];
+ content.style.animation='none'; void content.offsetWidth; content.style.animation='appear .65s ease';
+ back.disabled=current===0;
+ next.textContent=current===pages.length-1?'START AGAIN':'NEXT';
+ progress.innerHTML=pages.map((_,i)=>`<span class="dot ${i===current?'active':''}"></span>`).join('');
+}
+back.addEventListener('click',()=>{if(current>0){current--;render()}});
+next.addEventListener('click',()=>{current=current===pages.length-1?0:current+1;render()});
+render();
+</script>
+</body>
+</html>
